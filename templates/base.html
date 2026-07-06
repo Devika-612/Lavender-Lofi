@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender Lo-Fi – Your Cozy Digital Sanctuary</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="An immersive relaxation and focus website designed to reduce stress with lo-fi beats, ambient sounds, animated atmospheres, planner, journal, and a virtual pet companion.">
+    <meta name="keywords" content="lo-fi, relaxation, focus, pomodoro, study, journal, virtual pet, ambient mixer, lavender, mindfulness">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for clean aesthetic navigation -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="theme-lavender light-mode">
+
+    <!-- Glowing Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="cursor-sparkles" id="cursor-sparkles"></div>
+
+    <!-- Lavender Blooming Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loader-content">
+            <svg class="lavender-loader" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stalk -->
+                <path d="M50,85 C50,60 48,45 50,20" stroke="#7E7B9A" stroke-width="3" fill="none" stroke-linecap="round" />
+                <!-- Leaves -->
+                <path class="leaf leaf-1" d="M50,70 Q40,65 35,70 Q43,73 50,70" fill="#99B898" />
+                <path class="leaf leaf-2" d="M50,60 Q60,55 65,60 Q57,63 50,60" fill="#99B898" />
+                <path class="leaf leaf-3" d="M50,48 Q40,43 35,48 Q43,51 50,48" fill="#99B898" />
+                <!-- Lavender Flowers Blooming -->
+                <g class="flower-buds">
+                    <!-- Bottom tier -->
+                    <ellipse class="bud bud-1" cx="43" cy="50" rx="4" ry="7" fill="#C3B1E1" transform="rotate(-30 43 50)" />
+                    <ellipse class="bud bud-2" cx="57" cy="50" rx="4" ry="7" fill="#C3B1E1" transform="rotate(30 57 50)" />
+                    <ellipse class="bud bud-3" cx="50" cy="45" rx="3.5" ry="6" fill="#B29DD9" />
+                    <!-- Middle tier -->
+                    <ellipse class="bud bud-4" cx="44" cy="38" rx="4" ry="7" fill="#C3B1E1" transform="rotate(-30 44 38)" />
+                    <ellipse class="bud bud-5" cx="56" cy="38" rx="4" ry="7" fill="#C3B1E1" transform="rotate(30 56 38)" />
+                    <ellipse class="bud bud-6" cx="50" cy="33" rx="3.5" ry="6" fill="#B29DD9" />
+                    <!-- Upper tier -->
+                    <ellipse class="bud bud-7" cx="45" cy="27" rx="3.5" ry="6.5" fill="#A890D3" transform="rotate(-25 45 27)" />
+                    <ellipse class="bud bud-8" cx="55" cy="27" rx="3.5" ry="6.5" fill="#A890D3" transform="rotate(25 55 27)" />
+                    <ellipse class="bud bud-9" cx="50" cy="22" rx="3" ry="5.5" fill="#9A7BCE" />
+                    <!-- Top tier -->
+                    <ellipse class="bud bud-10" cx="47" cy="17" rx="3" ry="5.5" fill="#9A7BCE" transform="rotate(-15 47 17)" />
+                    <ellipse class="bud bud-11" cx="53" cy="17" rx="3" ry="5.5" fill="#9A7BCE" transform="rotate(15 53 17)" />
+                    <ellipse class="bud bud-12" cx="50" cy="12" rx="2.5" ry="4.5" fill="#8B63C6" />
+                </g>
+            </svg>
+            <h1 class="loading-title">Welcome to Lavender Lo-Fi</h1>
+            <p class="loading-subtitle">Creating your peaceful space...</p>
+        </div>
+    </div>
+
+    <!-- Weather Animations/Overlay Containers -->
+    <div class="weather-overlay-container" id="weather-overlay-container">
+        <!-- Overlay elements will be added dynamically by JS -->
+    </div>
+
+    <!-- Navigation Bar (Glassmorphism) -->
+    <nav class="glass-nav" id="main-nav">
+        <div class="nav-logo">
+            <span class="logo-text"><i class="fa-solid fa-cloud-moon"></i> Lavender Lo-Fi</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="nav-item" id="nav-home"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+            <li><a href="/#music-player-section" class="nav-item" id="nav-music"><i class="fa-solid fa-music"></i> <span>Music</span></a></li>
+            <li><a href="/#timer-section" class="nav-item" id="nav-timer"><i class="fa-solid fa-clock"></i> <span>Timer</span></a></li>
+            <li><a href="/journal" class="nav-item" id="nav-journal"><i class="fa-solid fa-book-open"></i> <span>Journal</span></a></li>
+            <li><a href="/planner" class="nav-item" id="nav-planner"><i class="fa-solid fa-calendar-check"></i> <span>Planner</span></a></li>
+            <li><a href="/journal#mood-tracker-section" class="nav-item" id="nav-mood"><i class="fa-solid fa-heart-pulse"></i> <span>Mood</span></a></li>
+            <li><a href="/settings" class="nav-item" id="nav-settings"><i class="fa-solid fa-sliders"></i> <span>Settings</span></a></li>
+            <li><a href="/settings#about-section" class="nav-item" id="nav-about"><i class="fa-solid fa-circle-info"></i> <span>About</span></a></li>
+        </ul>
+        <div class="nav-actions">
+            <!-- Focus Mode quick toggle -->
+            <button class="focus-mode-btn" id="focus-mode-btn" title="Toggle Focus Mode">
+                <i class="fa-solid fa-eye-slash"></i> <span>Focus</span>
+            </button>
+            <!-- Quick mode toggles -->
+            <button class="mode-btn sleep-toggle" id="sleep-mode-btn" title="Activate Sleep Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="mode-btn morning-toggle" id="morning-mode-btn" title="Activate Morning Mode">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-glass">
+        <p>&copy; 2026 Lavender Lo-Fi. Crafted for calm, focus, and peace. 🌱</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/audio.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/journal_planner.js') }}"></script>
+</body>
+</html>

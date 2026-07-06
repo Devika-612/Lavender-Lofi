@@ -1,0 +1,19 @@
+{
+  "theme": "light",
+  "accent": "lavender",
+  "animation_speed": "normal",
+  "rain_intensity": "medium",
+  "music_volume": 50,
+  "ambient_volumes": {
+    "rain": 0,
+    "thunder": 0,
+    "wind": 0,
+    "forest": 0,
+    "birds": 0,
+    "ocean": 0,
+    "fireplace": 0,
+    "coffeeshop": 0,
+    "typing": 0,
+    "fan": 0
+  }
+}

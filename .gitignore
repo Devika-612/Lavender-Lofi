@@ -1,0 +1,28 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Local data overrides (optional: keep if you want default mock data in GitHub)
+# data/journal.json
+# data/tasks.json
+# data/notes.json
+# data/stats.json
+# data/settings.json
+
+# IDE / Editor configuration
+.idea/
+.vscode/tasks.json
+.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

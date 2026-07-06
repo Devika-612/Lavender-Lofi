@@ -1,0 +1,1778 @@
+/* ==========================================================================
+   LAVENDER LO-FI - MAIN STYLE SHEET
+   Aesthetic, immersive, fully responsive relaxation website styling.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables & Base Style Rules
+   -------------------------------------------------------------------------- */
+:root {
+    /* Color Palette base tokens (Lavender Theme - Default) */
+    --bg-lavender: #F0EEF9;
+    --bg-lilac: #E6E1F3;
+    --bg-mist: #DCD6F7;
+    --bg-mauve: #CBBCE8;
+    --bg-white: rgba(255, 255, 255, 0.7);
+    
+    /* Accents (can be overridden by themes) */
+    --accent: #B29DD9;
+    --accent-rgb: 178, 157, 217;
+    --accent-pink: #FFD3B6;
+    --accent-blue: #A8DADC;
+    --accent-green: #A8E6CF;
+    --accent-cream: #FFF5E1;
+    
+    /* Text colors */
+    --text-primary: #3E3B5C;
+    --text-muted: #6B6888;
+    --text-light: #F4F1FA;
+    
+    /* Glassmorphism Defaults */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --glass-shadow: 0 8px 32px 0 rgba(142, 135, 171, 0.2);
+    --glass-blur: blur(12px);
+    
+    /* Fonts */
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Quicksand', sans-serif;
+    --font-script: 'Pacifico', cursive;
+    
+    /* Animation speed modifier defaults */
+    --speed-multiplier: 1;
+}
+
+/* Light / Dark Mode Adjustments */
+body.dark-mode {
+    --bg-lavender: #181528;
+    --bg-lilac: #221E38;
+    --bg-mist: #2B2647;
+    --bg-mauve: #3A325E;
+    --bg-white: rgba(24, 21, 40, 0.7);
+    
+    --accent: #9D84C7;
+    --accent-rgb: 157, 132, 199;
+    --text-primary: #ECE9F3;
+    --text-muted: #9F9AAB;
+    --text-light: #181528;
+    
+    --glass-bg: rgba(24, 21, 40, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Accent Palette Classes */
+body.accent-lavender {
+    --accent: #B29DD9;
+    --accent-rgb: 178, 157, 217;
+}
+body.accent-pink {
+    --accent: #FCA8B9;
+    --accent-rgb: 252, 168, 185;
+}
+body.accent-blue {
+    --accent: #89CFF0;
+    --accent-rgb: 137, 207, 240;
+}
+body.accent-green {
+    --accent: #99C68E;
+    --accent-rgb: 153, 198, 142;
+}
+body.accent-cream {
+    --accent: #FAD089;
+    --accent-rgb: 250, 208, 137;
+}
+
+/* Global resets */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--bg-lavender) 0%, var(--bg-lilac) 50%, var(--bg-mist) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.8s ease, color 0.5s ease;
+}
+
+/* Custom Scrollbar matching Lavender theme */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-lavender);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+    border: 2px solid var(--bg-lavender);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Base Headings & Links */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Glowing Cursor & Sparkles
+   -------------------------------------------------------------------------- */
+.custom-cursor {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px var(--accent);
+    background: rgba(255, 255, 255, 0.3);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+.custom-cursor.hover {
+    width: 20px;
+    height: 20px;
+    background: rgba(var(--accent-rgb), 0.3);
+}
+
+.cursor-sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    box-shadow: 0 0 5px var(--accent);
+    animation: sparkle-fade 0.6s forwards linear;
+}
+
+@keyframes sparkle-fade {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0) translate(var(--mx), var(--my));
+        opacity: 0;
+    }
+}
+
+/* Hide native cursor for aesthetic immersion, but only on desktops */
+@media (pointer: fine) {
+    body, button, a, select, textarea, input {
+        cursor: none !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. Loading Screen
+   -------------------------------------------------------------------------- */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #E6E6FA 0%, #DCD6F7 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+body.dark-mode .loading-screen {
+    background: linear-gradient(135deg, #181528 0%, #110F1C 100%);
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.lavender-loader {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.leaf {
+    transform-origin: 50px 85px;
+    animation: leaf-sway 3s infinite ease-in-out alternate;
+}
+.leaf-1 { animation-delay: 0.2s; }
+.leaf-2 { animation-delay: 0.5s; }
+.leaf-3 { animation-delay: 0.8s; }
+
+.bud {
+    transform-origin: center;
+    transform: scale(0);
+    animation: bud-bloom 2.5s infinite ease-out alternate;
+}
+/* Stagger bud blooms */
+.bud-1, .bud-2, .bud-3 { animation-delay: 0.3s; }
+.bud-4, .bud-5, .bud-6 { animation-delay: 0.6s; }
+.bud-7, .bud-8, .bud-9 { animation-delay: 0.9s; }
+.bud-10, .bud-11, .bud-12 { animation-delay: 1.2s; }
+
+@keyframes leaf-sway {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
+
+@keyframes bud-bloom {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 5px var(--accent)); }
+}
+
+.loading-title {
+    color: #4A3E6D;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+body.dark-mode .loading-title {
+    color: #CBBCE8;
+}
+
+.loading-subtitle {
+    color: #8E87AB;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   4. Glassmorphism Navigation Bar
+   -------------------------------------------------------------------------- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 50px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 990;
+    transition: all 0.5s ease;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-item {
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(var(--accent-rgb), 0.15);
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Neumorphic UI buttons inside navbar */
+.focus-mode-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05), -2px -2px 5px rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+.focus-mode-btn:hover {
+    background: var(--accent);
+    color: var(--text-light);
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1), 0 0 10px rgba(var(--accent-rgb), 0.5);
+}
+
+.mode-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05), -2px -2px 5px rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+.mode-btn:hover {
+    color: var(--accent);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   5. Weather Overlays (Dynamic Animations)
+   -------------------------------------------------------------------------- */
+.weather-overlay-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+/* Rain Effect */
+.rain-drop {
+    position: absolute;
+    width: 1px;
+    height: 25px;
+    background: linear-gradient(transparent, rgba(178, 157, 217, 0.4));
+    animation: rain-fall var(--fall-dur) linear infinite;
+    top: -30px;
+}
+@keyframes rain-fall {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(105vh); }
+}
+
+/* Snow Effect */
+.snow-flake {
+    position: absolute;
+    border-radius: 50%;
+    background: #FFF;
+    opacity: 0.8;
+    animation: snow-fall var(--fall-dur) linear infinite;
+    top: -10px;
+}
+@keyframes snow-fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(50vh) translateX(var(--drift)) rotate(180deg); }
+    100% { transform: translateY(105vh) translateX(0) rotate(360deg); }
+}
+
+/* Cherry Blossoms Effect */
+.sakura-petal {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #FFB7C5;
+    border-radius: 10px 0 10px 10px;
+    opacity: 0.8;
+    animation: sakura-fall var(--fall-dur) ease-in-out infinite;
+    top: -15px;
+    transform-origin: left top;
+}
+@keyframes sakura-fall {
+    0% { transform: translateY(0) rotate(0deg) scale(0.6); }
+    100% { transform: translateY(105vh) rotate(540deg) scale(1.2) translateX(var(--drift)); }
+}
+
+/* Autumn Leaves Effect */
+.autumn-leaf {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--leaf-color, #E07A5F);
+    border-radius: 0 10px 0 10px;
+    opacity: 0.8;
+    animation: leaf-fall var(--fall-dur) ease-in-out infinite;
+    top: -15px;
+}
+@keyframes leaf-fall {
+    0% { transform: translateY(0) rotate(0deg) scale(0.7); }
+    100% { transform: translateY(105vh) rotate(360deg) scale(1.1) translateX(var(--drift)); }
+}
+
+/* Sunlight Ray Animation */
+.sunlight-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 10%, rgba(255, 245, 225, 0.25) 0%, transparent 60%);
+    animation: sunlight-pulse 10s infinite alternate ease-in-out;
+}
+@keyframes sunlight-pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Floating Fog Animation */
+.fog-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 30%;
+    background: linear-gradient(transparent, rgba(255,255,255,0.15) 80%);
+    filter: blur(10px);
+    animation: fog-drift 60s linear infinite;
+    opacity: 0.7;
+}
+@keyframes fog-drift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Ocean Wave Overlay Effect */
+.ocean-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15%;
+    background: linear-gradient(transparent, rgba(137,207,240,0.15));
+    animation: ocean-surge 6s ease-in-out infinite alternate;
+}
+@keyframes ocean-surge {
+    0% { transform: translateY(5px); }
+    100% { transform: translateY(-10px); }
+}
+
+/* Floating Clouds and Stars */
+.clouds-bg {
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 200%;
+    height: 150px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 80%);
+    animation: cloud-float 120s linear infinite;
+    pointer-events: none;
+}
+@keyframes cloud-float {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   6. Structural Containers & Global Layout
+   -------------------------------------------------------------------------- */
+.content-wrapper {
+    width: 90%;
+    max-width: 1200px;
+    margin: 110px auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Cards System: Glassmorphism */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 26px;
+    padding: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px 0 rgba(142, 135, 171, 0.25);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+    padding-bottom: 10px;
+}
+
+/* Neumorphic UI buttons */
+.btn-neumorph {
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.05), -3px -3px 6px rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+.btn-neumorph:hover {
+    transform: translateY(-1px);
+    background: var(--accent);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3);
+}
+.btn-neumorph:active {
+    transform: translateY(1px);
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Grid Layouts */
+.home-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 992px) {
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Home Module: SVG Cozy Study Room
+   -------------------------------------------------------------------------- */
+.study-room-container {
+    width: 100%;
+    min-height: 380px;
+    background: linear-gradient(185deg, rgba(230, 230, 250, 0.25) 0%, rgba(203, 188, 232, 0.15) 100%);
+    border-radius: 26px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+}
+
+.cozy-room-svg {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    max-height: 480px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.08));
+}
+
+/* Cozy Room SVG Animating Components */
+/* 1. Lamp Warm Glow */
+.lamp-glow {
+    animation: warm-glow 5s infinite alternate ease-in-out;
+    transform-origin: 220px 210px;
+}
+@keyframes warm-glow {
+    0% { opacity: 0.75; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.8; }
+}
+
+/* 2. Mug Steam Animation */
+.coffee-steam {
+    stroke-dasharray: 20;
+    stroke-dashoffset: 40;
+    animation: steam-rise 4s infinite linear;
+}
+@keyframes steam-rise {
+    0% { stroke-dashoffset: 40; opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* 3. Sleeping Cat Breathing */
+.sleeping-cat {
+    transform-origin: 395px 335px;
+    animation: cat-breathe 4s infinite ease-in-out;
+}
+@keyframes cat-breathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+
+/* 4. String Lights Twinkle */
+.string-light-bulb {
+    animation: light-twinkle var(--twinkle-speed, 2.5s) infinite ease-in-out alternate;
+}
+.string-light-bulb:nth-child(2n) { animation-delay: 0.6s; }
+.string-light-bulb:nth-child(3n) { animation-delay: 1.2s; }
+@keyframes light-twinkle {
+    0% { fill: rgba(255, 235, 175, 0.4); filter: none; }
+    100% { fill: rgba(255, 235, 175, 1); filter: drop-shadow(0 0 3px #FFEBAF); }
+}
+
+/* 5. Cat Winks & Pet Reacting */
+.pet-eye-blink {
+    animation: eye-blink 6s infinite ease-in-out;
+    transform-origin: center;
+}
+@keyframes eye-blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97.5% { transform: scaleY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   8. Home Module: Music Player
+   -------------------------------------------------------------------------- */
+.music-player-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.album-art-container {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    position: relative;
+    border: 5px solid rgba(var(--accent-rgb), 0.15);
+    background: linear-gradient(135deg, var(--bg-mist) 0%, var(--accent) 100%);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.album-art-icon {
+    font-size: 3.5rem;
+    color: var(--text-light);
+    animation: pulse-spin 12s infinite linear;
+    animation-play-state: paused;
+}
+
+.album-art-container.playing .album-art-icon {
+    animation-play-state: running;
+}
+
+@keyframes pulse-spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.song-info {
+    text-align: center;
+}
+
+.song-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.song-artist {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Equalizer bar animation */
+.equalizer-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 25px;
+    width: 60px;
+    margin: 5px 0;
+}
+
+.eq-bar {
+    width: 5px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: height 0.15s ease;
+}
+
+.equalizer-container.playing .eq-bar {
+    animation: eq-bounce 1.2s infinite ease-in-out alternate;
+}
+/* Stagger EQ bars animations */
+.equalizer-container.playing .eq-bar:nth-child(1) { animation-duration: 0.8s; }
+.equalizer-container.playing .eq-bar:nth-child(2) { animation-duration: 1.3s; animation-delay: 0.2s; }
+.equalizer-container.playing .eq-bar:nth-child(3) { animation-duration: 1.0s; animation-delay: 0.4s; }
+.equalizer-container.playing .eq-bar:nth-child(4) { animation-duration: 1.4s; animation-delay: 0.1s; }
+.equalizer-container.playing .eq-bar:nth-child(5) { animation-duration: 0.9s; animation-delay: 0.3s; }
+
+@keyframes eq-bounce {
+    0% { height: 4px; }
+    100% { height: 25px; }
+}
+
+/* Audio Seek Bar Controls */
+.progress-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.progress-bar-wrap {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(var(--accent-rgb), 0.2);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+/* Player buttons */
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 5px;
+}
+
+.control-btn {
+    border: none;
+    background: none;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+.control-btn:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+.control-btn:active {
+    transform: scale(0.95);
+}
+.control-btn.active {
+    color: var(--accent);
+    text-shadow: 0 0 5px rgba(var(--accent-rgb), 0.4);
+}
+
+.control-btn.play-pause-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 10px rgba(var(--accent-rgb), 0.4);
+}
+.control-btn.play-pause-btn:hover {
+    background: var(--text-primary);
+    color: var(--accent);
+}
+
+.volume-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 80%;
+    margin-top: 5px;
+}
+
+.volume-slider {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(var(--accent-rgb), 0.25);
+    border-radius: 10px;
+    outline: none;
+}
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Playlist Categories */
+.playlist-categories-container {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+.playlist-btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.playlist-btn:hover, .playlist-btn.active {
+    background: var(--accent);
+    color: var(--text-light);
+}
+
+/* --------------------------------------------------------------------------
+   9. Weather Selection Panel
+   -------------------------------------------------------------------------- */
+.weather-selector-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.weather-btn {
+    flex-grow: 1;
+    min-width: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 10px;
+    border-radius: 16px;
+}
+.weather-btn i {
+    font-size: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Ambient Sound Mixer
+   -------------------------------------------------------------------------- */
+.mixer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media(max-width: 576px) {
+    .mixer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mixer-item {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mixer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sound-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sound-toggle-wrap {
+    cursor: none;
+}
+
+.mixer-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Toggle Switch Styling */
+.switch-label {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+}
+.switch-label input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.switch-slider {
+    position: absolute;
+    cursor: none;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.1);
+    transition: .3s;
+    border-radius: 20px;
+}
+.switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px; width: 14px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+.switch-label input:checked + .switch-slider {
+    background-color: var(--accent);
+}
+.switch-label input:checked + .switch-slider:before {
+    transform: translateX(18px);
+}
+
+/* --------------------------------------------------------------------------
+   11. Pomodoro Timer & Breathing Exercise
+   -------------------------------------------------------------------------- */
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.timer-mode-btn {
+    border: none;
+    background: rgba(255,255,255,0.25);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+.timer-mode-btn.active {
+    background: var(--accent);
+    color: var(--text-light);
+}
+
+.timer-circle-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 20px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track-circle {
+    fill: none;
+    stroke: rgba(var(--accent-rgb), 0.15);
+    stroke-width: 6;
+}
+
+.timer-progress-circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 628;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timer-time {
+    font-size: 2.2rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.timer-status-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timer-action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.timer-stats-summary {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Custom time input */
+.custom-timer-setting {
+    display: none;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.custom-timer-setting input {
+    width: 70px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Breathing Exercise Guide
+   -------------------------------------------------------------------------- */
+.breathing-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.breathing-settings {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.breathing-circle-outer {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(var(--accent-rgb), 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    border: 2px dashed rgba(var(--accent-rgb), 0.25);
+}
+
+.breathing-circle-inner {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation classes for breathing speeds */
+.breathing-circle-inner.inhale-4 {
+    transform: scale(2);
+    transition: transform 4s linear;
+}
+.breathing-circle-inner.exhale-4 {
+    transform: scale(1);
+    transition: transform 4s linear;
+}
+.breathing-circle-inner.inhale-7 {
+    transform: scale(2);
+    transition: transform 4s linear;
+}
+.breathing-circle-inner.exhale-8 {
+    transform: scale(1);
+    transition: transform 8s linear;
+}
+
+.breathing-instruction {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.breathing-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Daily Peace Quotes Module
+   -------------------------------------------------------------------------- */
+.quote-card {
+    text-align: center;
+    padding: 35px 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(230, 230, 250, 0.3) 100%);
+    border: 1px solid var(--glass-border);
+}
+
+.quote-container {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.quote-text {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.quote-author {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 25px;
+}
+
+.quote-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quote-btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.03);
+    transition: all 0.2s ease;
+}
+.quote-btn-icon:hover {
+    background: var(--accent);
+    color: var(--text-light);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   14. Daily Journal & Mood Calendar
+   -------------------------------------------------------------------------- */
+.journal-editor-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mood-selector {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.mood-emoji-btn {
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.03);
+}
+.mood-emoji-btn:hover {
+    transform: scale(1.15);
+    background: var(--glass-bg);
+}
+.mood-emoji-btn.active {
+    background: var(--accent);
+    box-shadow: 0 4px 10px rgba(var(--accent-rgb), 0.3);
+    transform: scale(1.15);
+}
+
+.journal-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 15px;
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    resize: vertical;
+    outline: none;
+}
+.journal-textarea:focus {
+    border-color: var(--accent);
+}
+
+.journal-input-field {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    outline: none;
+}
+
+/* Mood Log calendar grid */
+.mood-history-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.calendar-header-day {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.calendar-day-box {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    border: 1px dashed rgba(var(--accent-rgb), 0.2);
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.calendar-day-box.filled {
+    border-style: solid;
+    border-color: var(--glass-border);
+    background: var(--glass-bg);
+}
+.calendar-day-box:hover .day-tooltip {
+    display: block;
+}
+
+.day-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--text-light);
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.mood-encouragement-card {
+    background: rgba(var(--accent-rgb), 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   15. Daily Planner Tasks
+   -------------------------------------------------------------------------- */
+.planner-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.planner-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.planner-input-row input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.planner-input-row select {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.task-item.completed {
+    opacity: 0.65;
+    text-decoration: line-through;
+    border-style: dashed;
+}
+
+.task-checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--accent);
+    cursor: none;
+}
+
+.priority-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+.priority-badge.high { background: rgba(252, 168, 185, 0.3); color: #d63031; }
+.priority-badge.medium { background: rgba(250, 208, 137, 0.3); color: #e17055; }
+.priority-badge.low { background: rgba(153, 198, 142, 0.3); color: #27ae60; }
+
+.task-deadline {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.task-delete-btn {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: none;
+    transition: color 0.2s;
+}
+.task-delete-btn:hover {
+    color: #e74c3c;
+}
+
+/* --------------------------------------------------------------------------
+   16. Draggable Sticky Notes
+   -------------------------------------------------------------------------- */
+.sticky-notes-board {
+    width: 100%;
+    min-height: 450px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 26px;
+    border: 1px dashed rgba(var(--accent-rgb), 0.3);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.sticky-note {
+    position: absolute;
+    width: 170px;
+    min-height: 170px;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 4px 6px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: grab;
+    transition: transform 0.15s ease;
+    z-index: 10;
+}
+.sticky-note:active {
+    cursor: grabbing;
+    transform: scale(1.02) rotate(1deg);
+    box-shadow: 6px 10px 20px rgba(0,0,0,0.1);
+}
+
+.sticky-note.pinned {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+}
+.sticky-note.pinned::before {
+    content: "\f08d"; /* FontAwesome pin icon */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 5px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Colorful stickies */
+.sticky-note.pink { background: #FFD3B6; color: #5C433E; }
+.sticky-note.blue { background: #E2F0F9; color: #3E4E5C; }
+.sticky-note.green { background: #E2F9EE; color: #3E5C4B; }
+.sticky-note.yellow { background: #FFF9E2; color: #5C543E; }
+.sticky-note.lavender { background: #EBE2F9; color: #4B3E5C; }
+
+.sticky-content {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    width: 100%;
+    min-height: 100px;
+    border: none;
+    background: none;
+    resize: none;
+    outline: none;
+    color: inherit;
+}
+
+.sticky-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.sticky-palette-btn {
+    border: none;
+    background: none;
+    cursor: none;
+    opacity: 0.6;
+}
+.sticky-palette-btn:hover {
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   17. Hydration Reminder Module
+   -------------------------------------------------------------------------- */
+.hydration-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.bottle-svg-wrap {
+    position: relative;
+    width: 80px;
+    height: 140px;
+}
+
+.water-bottle-outline {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+}
+
+.water-fill {
+    fill: #74b9ff;
+    transition: height 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), y 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hydration-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hydration-display {
+    text-align: center;
+}
+
+.hydration-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.hydration-goal-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   18. Virtual Companion module
+   -------------------------------------------------------------------------- */
+.companion-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.companion-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.companion-svg-container {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.companion-bubble {
+    position: absolute;
+    bottom: 105%;
+    background: var(--text-primary);
+    color: var(--text-light);
+    padding: 10px 14px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+.companion-bubble.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.companion-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--text-primary) transparent transparent transparent;
+}
+
+/* --------------------------------------------------------------------------
+   19. Focus Statistics charts
+   -------------------------------------------------------------------------- */
+.chart-container {
+    width: 100%;
+    height: 200px;
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+
+.bar-chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+    gap: 6px;
+}
+
+.bar-chart-pillar {
+    width: 25px;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.8s ease;
+    box-shadow: 0 2px 5px rgba(var(--accent-rgb), 0.2);
+}
+
+.bar-chart-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   20. Focus Mode (Hides everything else)
+   -------------------------------------------------------------------------- */
+body.focus-mode-active .content-wrapper > * {
+    display: none !important;
+}
+
+body.focus-mode-active .content-wrapper > .focus-mode-container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+@media (max-width: 768px) {
+    body.focus-mode-active .content-wrapper > .focus-mode-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.focus-mode-active .glass-nav {
+    top: -80px; /* Hide navigation */
+}
+
+/* Toggle back button */
+.exit-focus-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* --------------------------------------------------------------------------
+   21. Footer & Other Details
+   -------------------------------------------------------------------------- */
+.footer-glass {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .glass-nav {
+        height: auto;
+        padding: 10px 15px;
+        border-radius: 20px;
+        flex-direction: column;
+        gap: 10px;
+        top: 10px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .nav-item {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .content-wrapper {
+        margin-top: 180px;
+    }
+}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-grid">
+    <!-- Left Column: User Settings Controls -->
+    <div class="left-column">
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-sliders"></i> System Customization</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                <!-- 1. Dark/Light Theme -->
+                <div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 10px;"><i class="fa-solid fa-circle-half-stroke"></i> Color Scheme Mode</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-neumorph" id="theme-light-btn" data-theme="light">🌞 Light Mode</button>
+                        <button class="btn-neumorph" id="theme-dark-btn" data-theme="dark">🌙 Dark Mode</button>
+                        <button class="btn-neumorph" id="theme-auto-btn" data-theme="auto">🔄 Time-Based Auto</button>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Auto mode switches themes depending on your local hour (Light from 6 AM to 6 PM, Dark otherwise).</p>
+                </div>
+
+                <!-- 2. Accent Color Palette Selector -->
+                <div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 10px;"><i class="fa-solid fa-palette"></i> Highlight Color Accent</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button class="btn-neumorph" id="accent-lavender-btn" data-accent="lavender" style="border-left: 5px solid #B29DD9;">Lavender</button>
+                        <button class="btn-neumorph" id="accent-pink-btn" data-accent="pink" style="border-left: 5px solid #FCA8B9;">Pastel Pink</button>
+                        <button class="btn-neumorph" id="accent-blue-btn" data-accent="blue" style="border-left: 5px solid #89CFF0;">Baby Blue</button>
+                        <button class="btn-neumorph" id="accent-green-btn" data-accent="green" style="border-left: 5px solid #99C68E;">Sage Green</button>
+                        <button class="btn-neumorph" id="accent-cream-btn" data-accent="cream" style="border-left: 5px solid #FAD089;">Cream White</button>
+                    </div>
+                </div>
+
+                <!-- 3. Ambient Rain Intensity Settings -->
+                <div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 10px;"><i class="fa-solid fa-cloud-showers-water"></i> Rain Overlay Intensity</h3>
+                    <select id="setting-rain-intensity" class="journal-input-field" style="width: auto;">
+                        <option value="light">Gentle Sprinkle (Light)</option>
+                        <option value="medium" selected>Standard Rain (Medium)</option>
+                        <option value="heavy">Pouring Downpour (Heavy)</option>
+                    </select>
+                </div>
+
+                <!-- 4. Animation Speeds -->
+                <div>
+                    <h3 style="font-size: 1.05rem; margin-bottom: 10px;"><i class="fa-solid fa-gauge-simple-high"></i> Interface Animation Speed</h3>
+                    <select id="setting-anim-speed" class="journal-input-field" style="width: auto;">
+                        <option value="slow">Slow & Sleepy</option>
+                        <option value="normal" selected>Gentle (Normal)</option>
+                        <option value="fast">Fluid (Fast)</option>
+                        <option value="off">Off (Reduce Motion)</option>
+                    </select>
+                </div>
+
+                <div style="border-top: 1px solid rgba(var(--accent-rgb), 0.2); padding-top: 15px; text-align: right;">
+                    <button class="btn-neumorph" id="btn-save-settings"><i class="fa-solid fa-floppy-disk"></i> Save Preferences</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: About Details -->
+    <div class="right-column" id="about-section">
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-heart"></i> About Lavender Lo-Fi</h2>
+            <div style="display: flex; flex-direction: column; gap: 15px; font-size: 0.95rem; line-height: 1.6;">
+                <p>Welcome to <strong>Lavender Lo-Fi</strong>, your serene digital sanctuary. This cozy space was designed specifically for students, remote professionals, and creative minds seeking a peaceful environment to work, focus, or wind down after a long day.</p>
+                
+                <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 10px;"><i class="fa-solid fa-star"></i> Core Features</h3>
+                <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                    <li><strong>Procedural Music Synthesizer</strong>: Fully audio-customizable lo-fi chords, beats, and vinyl noises generated in real-time.</li>
+                    <li><strong>Cozy Animated Illustration</strong>: SVG art that reacts dynamically to weather, light, and sleep configurations.</li>
+                    <li><strong>Mindfulness Tools</strong>: Pomodoro timers, box breathing rhythms, and virtual pets.</li>
+                    <li><strong>Aesthetic Organization</strong>: Glassmorphic notes boards, todo planners, hydration bottles, and daily logs.</li>
+                </ul>
+
+                <h3 style="font-size: 1.1rem; color: var(--accent); margin-top: 10px;"><i class="fa-solid fa-feather"></i> Tips for Use</h3>
+                <p>Combine multiple ambient sounds in the Sound Mixer to find your ideal acoustic mix. Try sleep mode if you are using the site late at night, and remember to check in on your virtual companion for small words of encouragement.</p>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid rgba(var(--accent-rgb), 0.2); padding-top: 15px;">"Quiet minds carry storms and light up stars." Let your thoughts rest here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

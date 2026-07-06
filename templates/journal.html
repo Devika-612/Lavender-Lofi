@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-grid">
+    <!-- Left Column: Journal Editor & Mood selection -->
+    <div class="left-column">
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-feather"></i> Daily Journal</h2>
+            <div class="journal-editor-wrap">
+                <!-- Mood Selection Emojis -->
+                <div class="mood-selection-wrap">
+                    <p style="font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; text-align: center;">How are you feeling today?</p>
+                    <div class="mood-selector" id="mood-selector-container">
+                        <button class="mood-emoji-btn" data-mood="😊" title="Happy / Positive">😊</button>
+                        <button class="mood-emoji-btn" data-mood="😌" title="Calm / Relaxed">😌</button>
+                        <button class="mood-emoji-btn" data-mood="😴" title="Sleepy / Tired">😴</button>
+                        <button class="mood-emoji-btn" data-mood="😔" title="Sad / Low">😔</button>
+                        <button class="mood-emoji-btn" data-mood="😄" title="Excited / Energetic">😄</button>
+                    </div>
+                </div>
+
+                <!-- Thoughts Text Area -->
+                <div>
+                    <label for="journal-thoughts" style="font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 6px;">Write Down Your Thoughts</label>
+                    <textarea class="journal-textarea" id="journal-thoughts" placeholder="How was your day? What is on your mind..."></textarea>
+                </div>
+
+                <!-- Goals/Gratitude Inputs -->
+                <div>
+                    <label for="journal-goals" style="font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 6px;">Daily Goals & Intentions</label>
+                    <input type="text" class="journal-input-field" id="journal-goals" placeholder="What are your goals for today?">
+                </div>
+
+                <div style="text-align: right; margin-top: 10px;">
+                    <button class="btn-neumorph" id="btn-save-journal"><i class="fa-solid fa-circle-check"></i> Save Entry</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Diary History -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Past Journal Entries</h2>
+            <div id="journal-entries-history" style="display: flex; flex-direction: column; gap: 15px; max-height: 400px; overflow-y: auto; padding-right: 5px;">
+                <p style="text-align: center; color: var(--text-muted); font-style: italic;">No journal entries saved yet. Write one above!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Mood Calendar & Encouraging Messages -->
+    <div class="right-column" id="mood-tracker-section">
+        <!-- Calendar Mood View -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-calendar-days"></i> Mood Calendar</h2>
+            <div class="mood-history-wrap">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="font-size: 1rem; color: var(--text-primary);" id="calendar-month-year">July 2026</h3>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="quote-btn-icon" id="btn-prev-month" style="width: 30px; height: 30px;"><i class="fa-solid fa-chevron-left" style="font-size: 0.75rem;"></i></button>
+                        <button class="quote-btn-icon" id="btn-next-month" style="width: 30px; height: 30px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.75rem;"></i></button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="mood-calendar-grid">
+                    <!-- Day boxes will be populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Encouraging message board -->
+        <div class="glass-card mood-encouragement-card" id="mood-encouragement-box">
+            <p>"Every day is a fresh beginning. Take a deep breath and start again." 🌸</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

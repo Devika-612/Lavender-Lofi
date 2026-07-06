@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-grid">
+    <!-- Left Column: Daily Planner Checklist -->
+    <div class="left-column">
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-list-check"></i> Today's Planner</h2>
+            <div class="planner-wrap">
+                <!-- Add Task Row -->
+                <div class="planner-input-row">
+                    <input type="text" id="task-title-input" placeholder="Add a new task..." style="outline: none;">
+                    
+                    <select id="task-priority-input" style="outline: none;">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+
+                    <input type="date" id="task-deadline-input" style="outline: none;">
+                    
+                    <button class="btn-neumorph" id="btn-add-task"><i class="fa-solid fa-plus"></i> Add</button>
+                </div>
+
+                <!-- Tasks Listing -->
+                <ul class="task-list" id="tasks-container">
+                    <li style="text-align: center; color: var(--text-muted); font-style: italic; padding: 20px 0;">No tasks scheduled for today. Take a break!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Draggable Sticky Notes Board -->
+    <div class="right-column">
+        <div class="glass-card" style="padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--accent-rgb), 0.2); padding-bottom: 10px; margin-bottom: 15px;">
+                <h2 class="card-title" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;"><i class="fa-solid fa-note-sticky"></i> Sticky Notes Board</h2>
+                <button class="btn-neumorph" id="btn-add-note" style="padding: 6px 14px; font-size: 0.85rem;"><i class="fa-solid fa-square-plus"></i> New Note</button>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin-bottom: 15px;">Drag notes around the board. Double-click text to edit, toggle colors, pin to lock, or delete.</p>
+            
+            <!-- Notes Board Container -->
+            <div class="sticky-notes-board" id="sticky-notes-board">
+                <!-- Notes will be loaded and positioned dynamically by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

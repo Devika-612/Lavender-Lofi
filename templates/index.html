@@ -1,0 +1,547 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Exit Focus Mode Button (Only visible in Focus Mode) -->
+<button class="btn-neumorph exit-focus-btn" id="exit-focus-btn" style="display: none;">
+    <i class="fa-solid fa-arrow-left-long"></i> Exit Focus Mode
+</button>
+
+<div class="home-grid">
+    <!-- Left Column: Cozy Room & Atmosphere Controls -->
+    <div class="left-column">
+        <!-- 1. Cozy Study Room SVG Illustration -->
+        <div class="study-room-container glass-card">
+            <svg class="cozy-room-svg" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+                <!-- Wall background -->
+                <rect width="600" height="450" fill="#ECE9F5" />
+                
+                <!-- Bookshelf -->
+                <rect x="30" y="50" width="100" height="300" fill="#A799B7" rx="3" />
+                <line x1="30" y1="120" x2="130" y2="120" stroke="#7E7090" stroke-width="4" />
+                <line x1="30" y1="200" x2="130" y2="200" stroke="#7E7090" stroke-width="4" />
+                <line x1="30" y1="280" x2="130" y2="280" stroke="#7E7090" stroke-width="4" />
+                
+                <!-- Books on Shelves -->
+                <rect x="40" y="80" width="12" height="40" fill="#FFB7B2" />
+                <rect x="52" y="70" width="15" height="50" fill="#FFDAC1" />
+                <rect x="67" y="85" width="10" height="35" fill="#E2F0CB" />
+                <rect x="85" y="90" width="15" height="30" fill="#B5EAD7" transform="rotate(15 85 90)" />
+                
+                <rect x="40" y="160" width="18" height="40" fill="#C7CEEA" />
+                <rect x="58" y="150" width="12" height="50" fill="#B29DD9" />
+                <rect x="80" y="165" width="20" height="35" fill="#FFB7C5" />
+                
+                <rect x="50" y="240" width="15" height="40" fill="#99B898" />
+                <rect x="70" y="235" width="15" height="45" fill="#F8B195" />
+                <rect x="90" y="245" width="15" height="35" fill="#F67280" />
+
+                <!-- Hanging String Lights -->
+                <path d="M130,70 Q230,100 330,60 Q430,100 520,50" fill="none" stroke="#6C5B7B" stroke-width="2" />
+                <g class="string-lights">
+                    <circle class="string-light-bulb" cx="170" cy="80" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="210" cy="83" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="250" cy="80" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="290" cy="73" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="350" cy="67" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="390" cy="73" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="430" cy="77" r="5" fill="#FFEBAF" />
+                    <circle class="string-light-bulb" cx="470" cy="70" r="5" fill="#FFEBAF" />
+                </g>
+
+                <!-- Window showing Sky & Moon -->
+                <rect x="360" y="80" width="200" height="180" fill="#2D2A4A" rx="10" />
+                <!-- Sky Background Elements Inside Window -->
+                <circle id="window-moon" cx="500" cy="130" r="22" fill="#FFEBAF" filter="drop-shadow(0 0 8px #FFEBAF)" />
+                <path d="M510,130 A22,22 0 0,1 488,108 A22,22 0 0,0 510,130" fill="#2D2A4A" /> <!-- Crescent Shadow -->
+                
+                <!-- Tiny Twinkling Stars in Window -->
+                <circle cx="390" cy="110" r="1.5" fill="#FFF" opacity="0.8" />
+                <circle cx="430" cy="150" r="1" fill="#FFF" opacity="0.5" />
+                <circle cx="450" cy="110" r="2" fill="#FFF" opacity="0.9" />
+                <circle cx="530" cy="180" r="1.5" fill="#FFF" opacity="0.6" />
+                <circle cx="380" cy="220" r="1" fill="#FFF" opacity="0.7" />
+
+                <!-- Window Frame -->
+                <rect x="360" y="80" width="200" height="180" fill="none" stroke="#7E7090" stroke-width="10" rx="10" />
+                <line x1="460" y1="80" x2="460" y2="260" stroke="#7E7090" stroke-width="6" />
+                <line x1="360" y1="170" x2="560" y2="170" stroke="#7E7090" stroke-width="6" />
+                
+                <!-- Wooden Table/Desk -->
+                <rect x="100" y="320" width="470" height="110" fill="#8B5E3C" rx="8" />
+                <rect x="120" y="340" width="120" height="65" fill="#724C2E" rx="4" /> <!-- Drawer Left -->
+                <circle cx="180" cy="372" r="4" fill="#FFEBAF" />
+                <rect x="420" y="340" width="120" height="65" fill="#724C2E" rx="4" /> <!-- Drawer Right -->
+                <circle cx="480" cy="372" r="4" fill="#FFEBAF" />
+
+                <!-- Desk Lamp -->
+                <path d="M210,320 L210,240 Q210,210 230,210 L250,210" fill="none" stroke="#4A3E6D" stroke-width="6" stroke-linecap="round" />
+                <path d="M240,200 L270,220 L240,240 Z" fill="#6C5B7B" /> <!-- Shade -->
+                <!-- Lamp Base -->
+                <ellipse cx="210" cy="320" rx="15" ry="5" fill="#4A3E6D" />
+                <!-- Warm Glow Area -->
+                <polygon class="lamp-glow" points="255,220 380,390 220,390" fill="url(#lamp-gradient)" opacity="0.3" />
+
+                <!-- Books on Desk -->
+                <rect x="290" y="300" width="60" height="20" fill="#FFD3B6" rx="2" />
+                <rect x="295" y="285" width="50" height="15" fill="#C7CEEA" rx="2" />
+                <rect x="300" y="273" width="40" height="12" fill="#E2F0CB" rx="2" />
+
+                <!-- Laptop -->
+                <rect x="180" y="280" width="90" height="5" fill="#DCD6F7" /> <!-- Screen Base -->
+                <rect x="185" y="235" width="80" height="50" fill="#3A325E" rx="4" /> <!-- Screen -->
+                <rect x="190" y="240" width="70" height="40" fill="#B29DD9" opacity="0.6" filter="drop-shadow(0 0 5px rgba(255,255,255,0.8))" /> <!-- Glowing Display -->
+                <!-- Laptop keyboard base -->
+                <polygon points="175,285 275,285 285,305 165,305" fill="#B29DD9" />
+
+                <!-- Coffee Mug with Animated Steam -->
+                <rect x="135" y="295" width="18" height="25" fill="#FCA8B9" rx="3" />
+                <path d="M153,300 C158,300 158,310 153,310" fill="none" stroke="#FCA8B9" stroke-width="3" /> <!-- Mug handle -->
+                <g class="coffee-steam" stroke="#7E7B9A" stroke-width="2" fill="none" stroke-linecap="round">
+                    <path d="M140,285 Q143,275 140,265" />
+                    <path d="M144,288 Q147,278 144,268" />
+                </g>
+
+                <!-- Small Potted Plant -->
+                <rect x="360" y="285" width="22" height="35" fill="#FAD089" rx="2" /> <!-- Pot -->
+                <path class="leaf" d="M371,285 Q360,260 350,265 Q362,275 371,285" fill="#99C68E" />
+                <path class="leaf" d="M371,285 Q382,260 392,265 Q380,275 371,285" fill="#99C68E" />
+                <path class="leaf" d="M371,285 Q371,250 376,252 Q378,270 371,285" fill="#99C68E" />
+
+                <!-- Cozy Sleeping Cat (Breathing) -->
+                <g class="sleeping-cat">
+                    <ellipse cx="400" cy="314" rx="25" ry="12" fill="#F5A962" /> <!-- Body -->
+                    <circle cx="420" cy="310" r="10" fill="#F5A962" /> <!-- Head -->
+                    <ellipse cx="380" cy="316" rx="8" ry="5" fill="#E6954D" /> <!-- Tail -->
+                    <!-- Ears -->
+                    <polygon points="415,302 420,294 423,302" fill="#F5A962" />
+                    <polygon points="421,302 426,294 429,302" fill="#F5A962" />
+                    <!-- Sleeping eyes -->
+                    <path d="M417,311 Q419,313 421,311" fill="none" stroke="#8B5E3C" stroke-width="1.5" />
+                    <path d="M423,311 Q425,313 427,311" fill="none" stroke="#8B5E3C" stroke-width="1.5" />
+                </g>
+                
+                <!-- SVG Gradient Definitions -->
+                <defs>
+                    <linearGradient id="lamp-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FFEBAF" stop-opacity="1" />
+                        <stop offset="100%" stop-color="#FFEBAF" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- 2. Animated Weather Atmospheres -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-cloud-sun"></i> Choose Your Atmosphere</h2>
+            <div class="weather-selector-wrap">
+                <button class="btn-neumorph weather-btn active" id="w-rain" data-weather="rain">
+                    <i class="fa-solid fa-cloud-showers-heavy"></i> <span>Rain</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-snow" data-weather="snow">
+                    <i class="fa-solid fa-snowflake"></i> <span>Snow</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-sunny" data-weather="sunny">
+                    <i class="fa-solid fa-sun"></i> <span>Sunny</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-night" data-weather="night">
+                    <i class="fa-solid fa-moon"></i> <span>Night</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-sakura" data-weather="sakura">
+                    <i class="fa-solid fa-spa"></i> <span>Cherry Blossoms</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-leaves" data-weather="leaves">
+                    <i class="fa-solid fa-leaf"></i> <span>Autumn Leaves</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-ocean" data-weather="ocean">
+                    <i class="fa-solid fa-water"></i> <span>Ocean Waves</span>
+                </button>
+                <button class="btn-neumorph weather-btn" id="w-stars" data-weather="stars">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Stars</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Ambient Sound Mixer -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-sliders"></i> Ambient Sound Mixer</h2>
+            <div class="mixer-grid">
+                <!-- Rain Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-cloud-rain"></i> Rain Patter</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="rain">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="30" data-sound="rain">
+                    </div>
+                </div>
+
+                <!-- Thunder Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-cloud-bolt"></i> Soft Thunder</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="thunder">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="20" data-sound="thunder">
+                    </div>
+                </div>
+
+                <!-- Wind Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-wind"></i> Cozy Wind</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="wind">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="10" data-sound="wind">
+                    </div>
+                </div>
+
+                <!-- Forest Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-tree"></i> Forest Whisper</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="forest">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="15" data-sound="forest">
+                    </div>
+                </div>
+
+                <!-- Birds Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-dove"></i> Morning Birds</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="birds">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="10" data-sound="birds">
+                    </div>
+                </div>
+
+                <!-- Ocean Waves Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-water"></i> Ocean Tide</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="ocean">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="20" data-sound="ocean">
+                    </div>
+                </div>
+
+                <!-- Fireplace Crackle Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-fire"></i> Fireplace Crackle</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="fireplace">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="25" data-sound="fireplace">
+                    </div>
+                </div>
+
+                <!-- Coffee Shop Hum Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-mug-hot"></i> Coffee Shop Hum</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="coffeeshop">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="15" data-sound="coffeeshop">
+                    </div>
+                </div>
+
+                <!-- Keyboard Typing Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-keyboard"></i> ASMR Typing</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="typing">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="20" data-sound="typing">
+                    </div>
+                </div>
+
+                <!-- Room Fan hum Sound -->
+                <div class="mixer-item">
+                    <div class="mixer-info">
+                        <span class="sound-title"><i class="fa-solid fa-fan"></i> Room Fan</span>
+                        <label class="switch-label">
+                            <input type="checkbox" class="ambient-toggle" data-sound="fan">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="mixer-slider-wrap">
+                        <input type="range" class="volume-slider ambient-slider" min="0" max="100" value="10" data-sound="fan">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Lo-Fi Music, Pomodoro Timer & Mindfulness Controls -->
+    <div class="right-column">
+        <!-- 4. Lo-Fi Music Player (Keep on Focus Mode) -->
+        <div class="glass-card music-player-card focus-keep" id="music-player-section">
+            <h2 class="card-title" style="width:100%;"><i class="fa-solid fa-compact-disc"></i> Lo-Fi Player</h2>
+            
+            <div class="album-art-container" id="album-art">
+                <i class="fa-solid fa-record-vinyl album-art-icon"></i>
+            </div>
+
+            <div class="song-info">
+                <div class="song-title" id="player-title">Cozy Rain chords</div>
+                <div class="song-artist" id="player-artist">Lavender Synth</div>
+            </div>
+
+            <!-- Music equalizer bars -->
+            <div class="equalizer-container" id="equalizer">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar-wrap" id="progress-bar">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <span id="total-duration">2:30</span>
+            </div>
+
+            <!-- Controls buttons -->
+            <div class="player-controls">
+                <button class="control-btn" id="btn-shuffle" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="control-btn" id="btn-prev" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="control-btn play-pause-btn" id="btn-play-pause" title="Play"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn" id="btn-next" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="control-btn" id="btn-loop" title="Loop"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+
+            <!-- Volume -->
+            <div class="volume-controls">
+                <button class="control-btn" id="btn-mute" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+                <input type="range" class="volume-slider" id="music-vol" min="0" max="100" value="50">
+            </div>
+
+            <!-- Playlist Categories selectors -->
+            <div class="playlist-categories-container">
+                <div class="playlist-grid">
+                    <button class="playlist-btn active" data-category="study"><i class="fa-solid fa-graduation-cap"></i> Study</button>
+                    <button class="playlist-btn" data-category="rainy-night"><i class="fa-solid fa-cloud-moon"></i> Rainy Night</button>
+                    <button class="playlist-btn" data-category="chill-beats"><i class="fa-solid fa-guitar"></i> Chill Beats</button>
+                    <button class="playlist-btn" data-category="piano"><i class="fa-solid fa-keyboard"></i> Piano</button>
+                    <button class="playlist-btn" data-category="jazz"><i class="fa-solid fa-mug-saucer"></i> Jazz</button>
+                    <button class="playlist-btn" data-category="coffeeshop"><i class="fa-solid fa-shop"></i> Coffee Shop</button>
+                    <button class="playlist-btn" data-category="sleep"><i class="fa-solid fa-bed"></i> Sleep</button>
+                    <button class="playlist-btn" data-category="nature"><i class="fa-solid fa-tree"></i> Nature</button>
+                    <button class="playlist-btn" data-category="calm-guitar"><i class="fa-solid fa-music"></i> Calm Guitar</button>
+                    <button class="playlist-btn" data-category="ambient"><i class="fa-solid fa-water"></i> Ambient</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Pomodoro Timer Card (Keep on Focus Mode) -->
+        <div class="glass-card focus-keep" id="timer-section">
+            <h2 class="card-title"><i class="fa-solid fa-clock"></i> Pomodoro Timer</h2>
+            
+            <div class="timer-modes">
+                <button class="timer-mode-btn active" data-mode="study">Study (25m)</button>
+                <button class="timer-mode-btn" data-mode="short-break">Short (5m)</button>
+                <button class="timer-mode-btn" data-mode="long-break">Long (15m)</button>
+                <button class="timer-mode-btn" data-mode="custom">Custom</button>
+            </div>
+
+            <div class="custom-timer-setting" id="custom-timer-setting">
+                <label for="custom-time-input">Minutes: </label>
+                <input type="number" id="custom-time-input" min="1" max="180" value="25">
+                <button class="btn-neumorph" id="apply-custom-time" style="padding: 4px 10px; font-size: 0.8rem;">Apply</button>
+            </div>
+
+            <div class="timer-circle-wrap">
+                <svg class="timer-svg" viewBox="0 0 220 220">
+                    <circle class="timer-track-circle" cx="110" cy="110" r="100"></circle>
+                    <circle class="timer-progress-circle" id="timer-progress" cx="110" cy="110" r="100"></circle>
+                </svg>
+                <div class="timer-display">
+                    <div class="timer-time" id="timer-time-display">25:00</div>
+                    <div class="timer-status-text" id="timer-status">Focus Time</div>
+                </div>
+            </div>
+
+            <div class="timer-action-buttons">
+                <button class="btn-neumorph" id="btn-timer-start"><i class="fa-solid fa-play"></i> Start</button>
+                <button class="btn-neumorph" id="btn-timer-pause" style="display: none;"><i class="fa-solid fa-pause"></i> Pause</button>
+                <button class="btn-neumorph" id="btn-timer-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+
+            <div class="timer-stats-summary">
+                <div>Today's Focus: <strong id="stats-focus-completed">0 Sessions</strong> Completed</div>
+                <div style="font-size: 0.8rem; margin-top: 3px;" id="stats-total-time">Total Focus Time: 0 min</div>
+            </div>
+        </div>
+
+        <!-- 6. Breathing Exercise Guide -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-wind"></i> Breathing Exercise</h2>
+            <div class="breathing-card">
+                <div class="breathing-settings">
+                    <button class="timer-mode-btn active" data-bmode="box">Box (4-4-4-4)</button>
+                    <button class="timer-mode-btn" data-bmode="calm">Calm (4-7-8)</button>
+                    <button class="timer-mode-btn" data-bmode="equal">Equal (4-4)</button>
+                </div>
+                
+                <div class="breathing-circle-outer">
+                    <div class="breathing-circle-inner" id="breathing-circle">
+                        Ready
+                    </div>
+                </div>
+
+                <div class="breathing-instruction" id="breathing-prompt">Click circle to start</div>
+                <div class="breathing-subtext" id="breathing-rhythm-desc">Inhale, hold, exhale, hold.</div>
+            </div>
+        </div>
+
+        <!-- 7. Virtual Companion -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-paw"></i> Virtual Companion</h2>
+            <div class="companion-wrap">
+                <div class="companion-selector">
+                    <button class="timer-mode-btn active" data-pet="cat">🐱 Cat</button>
+                    <button class="timer-mode-btn" data-pet="dog">🐶 Dog</button>
+                    <button class="timer-mode-btn" data-pet="bunny">🐰 Bunny</button>
+                </div>
+
+                <div class="companion-svg-container" id="companion-pet">
+                    <!-- Companion speech bubble -->
+                    <div class="companion-bubble" id="companion-bubble">Take a deep breath.</div>
+                    
+                    <!-- Companion SVG asset rendered inline -->
+                    <svg id="pet-svg" width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Pet elements will be drawn dynamically based on choice -->
+                    </svg>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-top: 5px;">Click your companion to interact!</div>
+            </div>
+        </div>
+
+        <!-- 8. Hydration Reminder -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-droplet"></i> Hydration Reminder</h2>
+            <div class="hydration-wrap">
+                <div class="bottle-svg-wrap">
+                    <svg width="80" height="140" viewBox="0 0 80 140" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bottle Cap -->
+                        <rect x="30" y="5" width="20" height="10" fill="#B29DD9" rx="2" />
+                        <!-- Bottle Neck -->
+                        <rect x="25" y="15" width="30" height="15" fill="#E6E6FA" rx="1" />
+                        <!-- Water Fill Area (Dynamic height) -->
+                        <rect class="water-fill" id="water-fill-rect" x="12" y="32" width="56" height="0" rx="10" />
+                        <!-- Bottle Body Outline -->
+                        <path class="water-bottle-outline" d="M25,30 L15,30 C12,30 10,32 10,35 L10,125 C10,130 14,135 20,135 L60,135 C66,135 70,130 70,125 L70,35 C70,32 68,30 65,30 L55,30" />
+                    </svg>
+                </div>
+                
+                <div class="hydration-display">
+                    <div class="hydration-count"><span id="water-glasses">0</span> / <span id="water-goal">8</span> Glasses</div>
+                    <div class="hydration-goal-text">Daily Hydration Goal</div>
+                </div>
+
+                <div class="hydration-controls">
+                    <button class="quote-btn-icon" id="btn-water-minus" title="Subtract Glass"><i class="fa-solid fa-minus"></i></button>
+                    <button class="btn-neumorph" id="btn-water-add"><i class="fa-solid fa-plus"></i> Drink Glass</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Daily Peace Quotes -->
+        <div class="glass-card quote-card">
+            <div class="quote-container">
+                <div class="quote-text" id="quote-text">"Quiet the mind and the soul will speak."</div>
+                <div class="quote-author" id="quote-author">— Ma Jaya Sati Bhagavati</div>
+            </div>
+            <div class="quote-actions">
+                <button class="btn-neumorph" id="btn-next-quote"><i class="fa-solid fa-shuffle"></i> Next Quote</button>
+                <button class="quote-btn-icon" id="btn-fav-quote" title="Save Favorite"><i class="fa-solid fa-heart"></i></button>
+                <button class="quote-btn-icon" id="btn-copy-quote" title="Copy Quote"><i class="fa-solid fa-copy"></i></button>
+                <button class="quote-btn-icon" id="btn-share-quote" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+        </div>
+
+        <!-- 10. Focus Statistics -->
+        <div class="glass-card">
+            <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Focus Statistics</h2>
+            <div class="chart-container" id="stats-chart">
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-mon" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Mon</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-tue" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Tue</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-wed" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Wed</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-thu" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Thu</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-fri" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Fri</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-sat" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Sat</span>
+                </div>
+                <div class="bar-chart-column">
+                    <div class="bar-chart-pillar" id="bar-sun" style="height: 0%;"></div>
+                    <span class="bar-chart-label">Sun</span>
+                </div>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 10px;">
+                Longest single session: <strong id="stats-longest-session">0</strong> minutes
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Focus Mode Minimal Layout (Only displays during Focus Mode) -->
+<div class="focus-mode-container" id="focus-mode-container" style="display: none;">
+    <!-- Active objects are dynamically teleported/repositioned via classes and CSS grid -->
+</div>
+{% endblock %}

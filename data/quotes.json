@@ -1,0 +1,199 @@
+{
+  "quotes": [
+    {
+      "text": "The only way to do great work is to love what you do. Take it one step at a time.",
+      "category": "Motivation",
+      "author": "Steve Jobs"
+    },
+    {
+      "text": "Believe you can and you're halfway there.",
+      "category": "Motivation",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "text": "Focus on progress, not perfection.",
+      "category": "Motivation",
+      "author": "Bill Gates"
+    },
+    {
+      "text": "Small progress is still progress. Keep going.",
+      "category": "Motivation",
+      "author": "Unknown"
+    },
+    {
+      "text": "You don't have to see the whole staircase, just take the first step.",
+      "category": "Motivation",
+      "author": "Martin Luther King Jr."
+    },
+    {
+      "text": "Every morning we are born again. What we do today is what matters most.",
+      "category": "Motivation",
+      "author": "Buddha"
+    },
+    {
+      "text": "Nowhere can man find a quieter or more untroubled retreat than in his own soul.",
+      "category": "Peace",
+      "author": "Marcus Aurelius"
+    },
+    {
+      "text": "Do not let the behavior of others destroy your inner peace.",
+      "category": "Peace",
+      "author": "Dalai Lama"
+    },
+    {
+      "text": "Quiet the mind and the soul will speak.",
+      "category": "Peace",
+      "author": "Ma Jaya Sati Bhagavati"
+    },
+    {
+      "text": "Peace is not the absence of trouble, but the presence of serenity within.",
+      "category": "Peace",
+      "author": "Thomas à Kempis"
+    },
+    {
+      "text": "Peace is a journey of a thousand miles and it must be taken one step at a time.",
+      "category": "Peace",
+      "author": "Lyndon B. Johnson"
+    },
+    {
+      "text": "Within yourself, there is a stillness and a sanctuary to which you can retreat at any time.",
+      "category": "Peace",
+      "author": "Hermann Hesse"
+    },
+    {
+      "text": "Gratitude turns what we have into enough.",
+      "category": "Gratitude",
+      "author": "Aesop"
+    },
+    {
+      "text": "Enjoy the little things, for one day you may look back and realize they were the big things.",
+      "category": "Gratitude",
+      "author": "Robert Brault"
+    },
+    {
+      "text": "Gratitude is the fairest blossom which springs from the soul.",
+      "category": "Gratitude",
+      "author": "Henry Ward Beecher"
+    },
+    {
+      "text": "There is always, always, always something to be thankful for.",
+      "category": "Gratitude",
+      "author": "Unknown"
+    },
+    {
+      "text": "Gratitude is a powerful catalyst for happiness. It's the spark that lights a fire of joy in your soul.",
+      "category": "Gratitude",
+      "author": "Amy Collette"
+    },
+    {
+      "text": "When you are grateful, fear disappears and abundance appears.",
+      "category": "Gratitude",
+      "author": "Tony Robbins"
+    },
+    {
+      "text": "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
+      "category": "Self Love",
+      "author": "Buddha"
+    },
+    {
+      "text": "To love oneself is the beginning of a lifelong romance.",
+      "category": "Self Love",
+      "author": "Oscar Wilde"
+    },
+    {
+      "text": "Be gentle with yourself. You are doing the best you can.",
+      "category": "Self Love",
+      "author": "Unknown"
+    },
+    {
+      "text": "You are enough just as you are. You do not need to prove anything to anyone.",
+      "category": "Self Love",
+      "author": "Maya Angelou"
+    },
+    {
+      "text": "Talk to yourself like you would to someone you love.",
+      "category": "Self Love",
+      "author": "Brené Brown"
+    },
+    {
+      "text": "How you love yourself is how you teach others to love you.",
+      "category": "Self Love",
+      "author": "Rupi Kaur"
+    },
+    {
+      "text": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+      "category": "Success",
+      "author": "Winston Churchill"
+    },
+    {
+      "text": "Success is the sum of small efforts, repeated day in and day out.",
+      "category": "Success",
+      "author": "Robert Collier"
+    },
+    {
+      "text": "The secret of success is to focus all of your energy, not on fighting the old, but on building the new.",
+      "category": "Success",
+      "author": "Socrates"
+    },
+    {
+      "text": "Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.",
+      "category": "Success",
+      "author": "Thomas A. Edison"
+    },
+    {
+      "text": "Success is liking yourself, liking what you do, and liking how you do it.",
+      "category": "Success",
+      "author": "Maya Angelou"
+    },
+    {
+      "text": "No act of kindness, no matter how small, is ever wasted.",
+      "category": "Kindness",
+      "author": "Aesop"
+    },
+    {
+      "text": "In a world where you can be anything, be kind.",
+      "category": "Kindness",
+      "author": "Unknown"
+    },
+    {
+      "text": "Be kind to unkind people. They need it the most.",
+      "category": "Kindness",
+      "author": "Ashleigh Brilliant"
+    },
+    {
+      "text": "A warm smile is the universal language of kindness.",
+      "category": "Kindness",
+      "author": "William Arthur Ward"
+    },
+    {
+      "text": "Kindness is a passport that opens doors and fashions friends.",
+      "category": "Kindness",
+      "author": "Unknown"
+    },
+    {
+      "text": "Look deep into nature, and then you will understand everything better.",
+      "category": "Nature",
+      "author": "Albert Einstein"
+    },
+    {
+      "text": "In all things of nature there is something of the marvelous.",
+      "category": "Nature",
+      "author": "Aristotle"
+    },
+    {
+      "text": "Nature does not hurry, yet everything is accomplished.",
+      "category": "Nature",
+      "author": "Lao Tzu"
+    },
+    {
+      "text": "The earth has music for those who listen.",
+      "category": "Nature",
+      "author": "William Shakespeare"
+    },
+    {
+      "text": "Adopt the pace of nature: her secret is patience.",
+      "category": "Nature",
+      "author": "Ralph Waldo Emerson"
+    }
+  ]
+}

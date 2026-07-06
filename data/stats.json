@@ -1,0 +1,18 @@
+{
+  "focus_sessions_today": 0,
+  "focus_time_today": 0,
+  "break_time_today": 0,
+  "longest_session": 0,
+  "weekly_sessions": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 0,
+    "Thursday": 0,
+    "Friday": 0,
+    "Saturday": 0,
+    "Sunday": 0
+  },
+  "hydration_today": 1,
+  "hydration_goal": 8,
+  "last_updated": "2026-07-06"
+}
